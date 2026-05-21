@@ -1,0 +1,79 @@
+<svg width="750" height="1235" xmlns="http://www.w3.org/2000/svg">
+<rect width="750" height="1235" fill="#f5f5f5"/>
+<rect x="15" y="15" width="720" height="1205" fill="white" stroke="none" rx="12"/>
+<text x="40" y="48" fill="#666" font-family="Arial,sans-serif" font-size="14" font-weight="bold" letter-spacing="1px">ATTRIBUTION CIRCUIT</text>
+<text x="25" y="96.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L36</text>
+<text x="25" y="248.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L35</text>
+<text x="25" y="407.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L34</text>
+<text x="25" y="545.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L32</text>
+<text x="25" y="711.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L28</text>
+<text x="25" y="884.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L10</text>
+<text x="25" y="1022.0" fill="#999" font-family="monospace" font-size="10" font-weight="bold" text-anchor="start">L0</text>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#8B4513" fill-opacity="0.7"/></marker></defs>
+<path d="M 380.0,996.0 C 380.0,956.0 380.0,956.0 380.0,916.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,844.0 C 380.0,804.0 380.0,804.0 380.0,764.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,650.0 C 380.0,541.0 380.0,541.0 380.0,432.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,650.0 C 380.0,472.0 380.0,472.0 380.0,294.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,512.0 C 380.0,313.0 380.0,313.0 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,374.0 C 380.0,244.0 380.0,244.0 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<path d="M 380.0,194.0 C 380.0,154.0 380.0,154.0 380.0,114.0" fill="none" stroke="#8B4513" stroke-width="3" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+<rect x="280.0" y="996.0" width="200" height="44" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="380.0" y="1014.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Emb: play (pos 19)</text>
+<circle cx="462.0" cy="1009.0" r="9" fill="#ccc"/>
+<text x="462.0" y="1013.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">0</text>
+<rect x="273.0" y="844.0" width="214.0" height="72" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="380.0" y="862.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Early sport/play features</text>
+<text x="380.0" y="880.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L10:F35955 — sports</text>
+<text x="380.0" y="894.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L22:F40744 — football</text>
+<circle cx="469.0" cy="857.0" r="9" fill="#ccc"/>
+<text x="469.0" y="861.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">2</text>
+<rect x="280.0" y="650.0" width="200" height="114" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="380.0" y="668.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Generic sport</text>
+<text x="380.0" y="682.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">categories/players</text>
+<text x="380.0" y="700.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L27:F92298 — soccer/football</text>
+<text x="380.0" y="714.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L28:F52072 — Olympic athletes</text>
+<text x="380.0" y="728.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L30:F138886 — snow sports</text>
+<text x="380.0" y="742.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L31:F4883 — sports players</text>
+<text x="380.0" y="756.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">... +2 more</text>
+<circle cx="462.0" cy="663.0" r="9" fill="#ccc"/>
+<text x="462.0" y="667.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">6</text>
+<rect x="279.96000000000004" y="374.0" width="200.07999999999998" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="380.0" y="392.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">American/sport-specific</text>
+<text x="380.0" y="406.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">late feature</text>
+<text x="380.0" y="424.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L34:F20651 — American</text>
+<circle cx="462.04" cy="387.0" r="9" fill="#ccc"/>
+<text x="462.04" y="391.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="280.0" y="512.0" width="200" height="58" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="380.0" y="530.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Base/base-form lexical</text>
+<text x="380.0" y="544.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">feature</text>
+<text x="380.0" y="562.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L32:F53108 — say &quot;quote&quot;</text>
+<circle cx="462.0" cy="525.0" r="9" fill="#ccc"/>
+<text x="462.0" y="529.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">1</text>
+<rect x="241.53500000000003" y="194.0" width="276.92999999999995" height="100" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="380.0" y="212.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Punctuation/formatting</text>
+<text x="380.0" y="226.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">bridge into answer logit</text>
+<text x="380.0" y="244.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L31:F115013 — quotation marks/parentheses</text>
+<text x="380.0" y="258.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L32:F89898 — Code/data structures</text>
+<text x="380.0" y="272.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L34:F27255 — quotation marks</text>
+<text x="380.0" y="286.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9">L35:F23398 — parentheses &quot;)&quot; and periods &quot;.</text>
+<circle cx="500.4649999999999" cy="207.0" r="9" fill="#ccc"/>
+<text x="500.4649999999999" y="211.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">4</text>
+<rect x="280.0" y="70.0" width="200" height="44" fill="#e8e8e8" stroke="#999" stroke-width="2" rx="8"/>
+<text x="380.0" y="88.0" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="12" font-weight="bold">Output logit: Base</text>
+<circle cx="462.0" cy="83.0" r="9" fill="#ccc"/>
+<text x="462.0" y="87.0" text-anchor="middle" fill="#666" font-family="monospace" font-size="9" font-weight="bold">0</text>
+<line x1="40" y1="1120" x2="710" y2="1120" stroke="#ddd" stroke-width="1"/>
+<text x="40" y="1138" fill="#666" font-family="Arial,sans-serif" font-size="10" font-weight="bold" letter-spacing="1px">PROMPT</text>
+<text x="40" y="1156" fill="#333" font-family="monospace" font-size="11">"What sport does Michael Batkin play?"</text>
+<text x="40" y="1180" fill="#666" font-family="Arial,sans-serif" font-size="10" font-weight="bold" letter-spacing="1px">TOP OUTPUTS</text>
+<rect x="40" y="1185" width="70" height="20" fill="#e8e8e8" stroke="none" rx="6"/>
+<text x="45" y="1199" fill="#333" font-family="Arial,sans-serif" font-size="11" font-weight="bold">Base <tspan fill="#555" font-size="10">49%</tspan></text>
+<rect x="120" y="1185" width="102" height="20" fill="#e8e8e8" stroke="none" rx="6"/>
+<text x="125" y="1199" fill="#333" font-family="Arial,sans-serif" font-size="11" font-weight="bold">Football <tspan fill="#555" font-size="10">16%</tspan></text>
+<rect x="232" y="1185" width="86" height="20" fill="#e8e8e8" stroke="none" rx="6"/>
+<text x="237" y="1199" fill="#333" font-family="Arial,sans-serif" font-size="11" font-weight="bold">Basket <tspan fill="#555" font-size="10">16%</tspan></text>
+<rect x="328" y="1185" width="46" height="20" fill="#e8e8e8" stroke="none" rx="6"/>
+<text x="333" y="1199" fill="#333" font-family="Arial,sans-serif" font-size="11" font-weight="bold">R <tspan fill="#555" font-size="10">10%</tspan></text>
+<rect x="384" y="1185" width="40" height="20" fill="#e8e8e8" stroke="none" rx="6"/>
+<text x="389" y="1199" fill="#333" font-family="Arial,sans-serif" font-size="11" font-weight="bold">S <tspan fill="#555" font-size="10">3%</tspan></text>
+</svg>

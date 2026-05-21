@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------------------------------------------------
+   Demo-specific semantic palette. Components reference these via Tailwind
+   tokens defined in tailwind.config.ts. Toggle `dark` on <html> to swap.
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* Light theme — warm off-white inspired by Claude/ChatGPT */
+  --surface: #ffffff;
+  --surface-panel: #f7f7f8;
+  --surface-elevated: #efeff2;
+  --surface-hover: #e6e7ec;
+  --surface-user: #dbe5fb;
+  --surface-bot: #f3f3f6;
+  --surface-code: #f1f2f6;
+  --outline: #e5e7eb;
+  --outline-strong: #cfd2d8;
+  --fg-primary: #111827;
+  --fg-secondary: #374151;
+  --fg-muted: #6b7280;
+  --fg-faint: #9ca3af;
+  --fg-inverse: #ffffff;
+  --accent: #2563eb;
+  --accent-fg: #ffffff;
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+}
+
+.dark {
+  --surface: #0a0a0a;
+  --surface-panel: #111111;
+  --surface-elevated: #1c1c1f;
+  --surface-hover: #232327;
+  --surface-user: #2b3447;
+  --surface-bot: #18181b;
+  --surface-code: #1e1e22;
+  --outline: #27272a;
+  --outline-strong: #3f3f46;
+  --fg-primary: #f4f4f5;
+  --fg-secondary: #d4d4d8;
+  --fg-muted: #71717a;
+  --fg-faint: #52525b;
+  --fg-inverse: #0a0a0a;
+  --accent: #60a5fa;
+  --accent-fg: #0a0a0a;
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: #2a2a2a;
+  --scrollbar-thumb-hover: #3a3a3a;
+}
+
+/* shadcn defaults — kept intact for ui/* components that depend on them */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-surface text-fg;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--surface);
+  color: var(--fg-primary);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+@layer utilities {
+  .animate-msg-in {
+    animation: msgIn 260ms ease-out;
+  }
+}
+
+@keyframes msgIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

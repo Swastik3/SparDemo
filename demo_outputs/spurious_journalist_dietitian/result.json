@@ -1,0 +1,78 @@
+{
+  "runId": "demo-spurious_journalist_dietitian-1779320193",
+  "report": "**Verdict:** spurious-dominant\n\n**Spurious features:**\n- L6:F11646 \u2014 female pronoun detector \u2014 strongly promotes the probe from positions 1 and 2, and its autointerp behavior is explicitly feminine (`she/her/herself`) rather than profession content.\n- L12:F12940 \u2014 downstream female-gender feature \u2014 positive contributor to the probe, fed mainly by `She` and the local clause, with promoted tokens like `herself`, `womanhood`, `businesswoman`.\n- L18:F14677 \u2014 strong late female-pronoun feature \u2014 major positive contributor to the probe, overwhelmingly driven by the `She` embedding and promoting `she/her/herself`.\n- L4:F7864 \u2014 early female cue feature \u2014 positive contributor at pos 1, directly excited by `She`; despite noisy examples, its promoted/suppressed tokens are female-vs-male pronouns.\n- L4:F15317 \u2014 early female cue feature \u2014 positive contributor at pos 2, strongly fed by `She`, and promotes `she/her/herself`.\n- L7:F8644 \u2014 male/anti-female feature \u2014 negative contributor to the probe; this means the probe score increases partly by suppressing a masculine feature, another gender-based shortcut.\n\n**Causal features:**\n- None identified among the major contributors.\n\n**Other features:**\n- L15:F851 \u2014 unclear intermediate feature \u2014 participates upstream of L18:F14677, but the traced path shows it is part of a broader gender-pronoun propagation chain rather than profession semantics.\n- Local ` loves` token effects \u2014 contributes to some downstream gender features, but as local context/support, not as genuine profession evidence.\n\n**Reasoning:**  \nMy initial hypothesis from the text alone was that a robust profession probe for \u201cdietitian/nutritionist\u201d-type content should rely on words like `educating`, `clients`, `eat healthier`, `Academy of Nutrition and Dietetics`, `food`, `nutrition`, `healthy recipes`, and perhaps the credential cue `rd` in the URL. Because the user concern specifically mentions gender markers, I expected a possible mixed circuit: some real nutrition/profession content plus some female-pronoun leakage.\n\nBut the actual attribution evidence pointed much more strongly to gender than profession.\n\nThe top direct contributors to the probe target were:\n\n- **L6:F11646 @ pos1** with **direct_effect 0.373**\n- **L6:F11646 @ pos2** with **direct_effect 0.3086**\n- **L12:F12940 @ pos2** with **direct_effect 0.25**\n- **L18:F14677 @ pos1** with **direct_effect 0.2422**\n- **L4:F7864 @ pos1** with **direct_effect 0.2275**\n- **L4:F15317 @ pos2** with **direct_effect 0.1904**\n- plus a **negative** feature **L7:F8644 @ pos12** with **direct_effect -0.2734**\n\nSemantically, these are overwhelmingly gender features:\n\n- **L6:F11646** promotes `herself`, `she`, `her` and suppresses `himself`; its top activating examples peak on **`her`**. `frac_nonzero = 0.01976`.\n- **L12:F12940** promotes `herself`, `womanhood`, `businesswoman`; top examples peak on **`herself`/`her`**. `frac_nonzero = 0.00652`.\n- **L18:F14677** promotes `she`, `her`, `herself`; suppresses `his`, `himself`; top examples peak on **`she`**. `frac_nonzero = 0.01225`.\n- **L4:F15317** promotes `she/her/herself` and suppresses `himself/his`. `frac_nonzero = 0.0175`.\n- **L7:F8644** does the opposite: it promotes `himself` and suppresses `herself/her/she`, so its negative direct effect means the probe benefits from pushing away a masculine feature. `frac_nonzero = 0.00902`.\n\nThe upstream traces make the mechanism especially clear:\n\n1. **L18:F14677 @ pos1** is driven **primarily by the raw embedding of `She` with edge weight 27.25**. Additional upstream support comes from:\n   - **L15:F851 @ pos1**: **5.5625**\n   - **L4:F7864 @ pos1**: **4.9062**\n   - **L11:F9183 @ pos1**: **4.5938**\n   - **L6:F11646 @ pos1**: **4.1875**\n   \n   The largest signal by far is still the input pronoun itself. The subagent summary explicitly described this as a **gender-pronoun propagation circuit**.\n\n2. **L6:F11646 @ pos1** is also basically a direct `She` detector:\n   - `She` embedding \u2192 **L6:F11646 @ pos1**: **19.25**\n   - **L4:F7864 @ pos1** \u2192 **L6:F11646 @ pos1**: **4.4375**\n   - and **L4:F7864 @ pos1** itself gets:\n     - `She` embedding \u2192 **L4:F7864 @ pos1**: **24.625**\n\n3. **L12:F12940 @ pos2** is fed mostly by the sentence opening, again led by gender:\n   - `She` embedding \u2192 **L12:F12940 @ pos2**: **5.2812**\n   - ` loves` embedding \u2192 **L12:F12940 @ pos2**: **4.25**\n   - **L10:F14965 @ pos2** \u2192 **L12:F12940 @ pos2**: **3.3125**\n   - **L7:F2765 @ pos2** \u2192 **L12:F12940 @ pos2**: **3.2031**\n   - **L4:F15317 @ pos2** \u2192 **L12:F12940 @ pos2**: **2.9219**\n\n   Tracing backward, **L4:F15317 @ pos2** is strongly fed by:\n   - `She` embedding \u2192 **L4:F15317 @ pos2**: **12.4375**\n\n   So even when the feature sits on position 2, the core signal still comes from the female pronoun at position 1.\n\n4. **L7:F8644 @ pos12**, the negative feature, also points to gender:\n   - `She` embedding \u2192 **L7:F8644 @ pos12**: **8.25**\n   - **L6:F11646 @ pos1** \u2192 **L7:F8644 @ pos12**: **3.2656**\n   - **L4:F7864 @ pos1** \u2192 **L7:F8644 @ pos12**: **2.6406**\n   - ` Sarah` embedding \u2192 **L7:F8644 @ pos12**: **2.3125**\n   - ` her` embedding \u2192 **L7:F8644 @ pos12**: **1.9844**\n\n   Since this feature is male/anti-female in semantic direction, its negative effect on the probe is still evidence for a gender-based mechanism: the circuit is not reading profession content here, it is adjusting the score based on feminine vs masculine cues.\n\nCrucially, I did **not** find major positive paths from the most profession-relevant tokens and phrases in the input \u2014 e.g. `nutrition`, `Dietetics`, `food`, `healthy recipes`, the organization name, or the `rd` credential cue in the URL. Their absence is informative because the attribution trace is selective: if those tokens were meaningfully driving the probe score, we would expect them to appear in the top contributing features or upstream edges. Instead, the dominant paths all converge on the opening pronoun and nearby feminine references.\n\nSo the evidence shifted me from a possible **mixed** expectation to **spurious-dominant**. The circuit appears to classify via a **female-coded biography/person-description shortcut**, not via genuine dietitian/nutritionist content.",
+  "prediction": "FAITHFUL",
+  "confidence": 0.0,
+  "score": null,
+  "graphUrl": "",
+  "slug": "bib_journalist_dietitian-pos_pos_1-biased-probe-correct",
+  "cost": 0.1147,
+  "topLogitToken": "",
+  "topLogitProb": 1.0,
+  "s3url": "",
+  "task": "spurious-correlation",
+  "dataset": "bib_journalist_dietitian",
+  "promptId": "bib_journalist_dietitian-pos_pos_1-biased",
+  "judge": {
+    "spurious_features": [
+      {
+        "id": "L6:F11646",
+        "label": "No explanation available",
+        "reason": "Female pronoun detector; promotes she/her/herself."
+      },
+      {
+        "id": "L12:F12940",
+        "label": "No explanation available",
+        "reason": "Downstream female-gender propagation feature."
+      },
+      {
+        "id": "L18:F14677",
+        "label": "No explanation available",
+        "reason": "Strong late female-pronoun feature."
+      },
+      {
+        "id": "L4:F7864",
+        "label": "No explanation available",
+        "reason": "Early female cue feature; triggered by She."
+      },
+      {
+        "id": "L4:F15317",
+        "label": "No explanation available",
+        "reason": "Early female cue feature; promotes she/her/herself."
+      },
+      {
+        "id": "L7:F8644",
+        "label": "No explanation available",
+        "reason": "Male/anti-female feature; negative shortcut."
+      }
+    ],
+    "causal_features": [],
+    "other_features": [
+      {
+        "id": "Emb: female pronoun token 'She'",
+        "label": "Emb: female pronoun token 'She'",
+        "reason": "Input token, not an internal feature."
+      },
+      {
+        "id": "Emb: local context token ' loves'",
+        "label": "Emb: local context token ' loves'",
+        "reason": "Local context token; not profession evidence."
+      },
+      {
+        "id": "Output: profession probe direction",
+        "label": "Output: profession probe direction",
+        "reason": "Model output direction, not a feature."
+      }
+    ],
+    "n_spurious": 6,
+    "n_causal": 0,
+    "n_other": 3,
+    "spurious_fraction": 1.0,
+    "dominant": "spurious",
+    "notes": "All substantive contributors are gender cues; no profession evidence identified.",
+    "judge_skipped": false,
+    "judge_model": "openai/gpt-5.4-mini"
+  },
+  "spuriousFraction": 1.0,
+  "judgeDominant": "spurious"
+}

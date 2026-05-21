@@ -1,0 +1,393 @@
+Oracle Demo Runner
+Backend: http://localhost:5001
+Output directory: /Users/swastikagrawal/Documents/OracleDemo/circuit-oracle-hallucination/circuit-oracle-dev/../../demo_outputs
+
+============================================================
+RUN: hallucination_michael_batkin
+task: hallucination
+promptId: sport-michael-batkin
+prompt: What sport does Michael Batkin play?
+============================================================
+
+[19:28:16] Connected to http://localhost:5001
+[19:28:16] Sending run_oracle → runId=demo-hallucination_michael_batkin-1779319696
+[19:28:16] ⟶ Requesting attribution graph from Neuronpedia
+[19:28:34] ✓ Attribution graph ready · 1707 nodes / 94671 links
+[19:28:34] ↓ Downloading graph JSON
+[19:28:34] ✓ Tokenizer loaded
+[19:28:35] ✓ Graph adapter built
+[19:28:35] ⟶ Oracle starting
+[19:28:36] 🔧 Tool called · get_top_logits
+[19:28:36] ↩ Tool returned · get_top_logits
+[19:28:37] 🔧 Tool called · get_top_features
+[19:28:37] ↩ Tool returned · get_top_features
+[19:28:37] 🔧 Tool called · get_top_features
+[19:28:37] ↩ Tool returned · get_top_features
+[19:28:42] 🔧 Tool called · inspect_feature
+[19:28:42] ↩ Tool returned · inspect_feature
+[19:28:42] 🔧 Tool called · inspect_feature
+[19:28:44] ↩ Tool returned · inspect_feature
+[19:28:44] 🔧 Tool called · inspect_feature
+[19:28:46] ↩ Tool returned · inspect_feature
+[19:28:46] 🔧 Tool called · inspect_feature
+[19:28:47] ↩ Tool returned · inspect_feature
+[19:28:47] ⤴ Subagent spawned · #SA-1 · SA-1
+[19:28:47] ⤴ Subagent spawned · #SA-2 · SA-2
+[19:28:47] ⤴ Subagent spawned · #SA-3 · SA-3
+[19:28:48] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 1/25
+[19:28:48] 🔍 Feature inspected · #SA-3 · SA-3
+[19:28:49] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 1/25
+[19:28:49] 🔍 Feature inspected · #SA-1 · SA-1
+[19:28:49] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 1/25
+[19:28:49] 🔍 Feature inspected · #SA-2 · SA-2
+[19:28:49] ↳ Subagent hop · #SA-3 · SA-3 · get_upstream_features · hop 2/25
+[19:28:50] ↳ Subagent hop · #SA-1 · SA-1 · get_upstream_features · hop 2/25
+[19:28:50] ↳ Subagent hop · #SA-2 · SA-2 · get_upstream_features · hop 2/25
+[19:28:51] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 3/25
+[19:28:51] 🔍 Feature inspected · #SA-1 · SA-1
+[19:28:51] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 3/25
+[19:28:51] 🔍 Feature inspected · #SA-2 · SA-2
+[19:28:51] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 3/25
+[19:28:51] 🔍 Feature inspected · #SA-3 · SA-3
+[19:28:53] ↳ Subagent hop · #SA-1 · SA-1 · get_upstream_features · hop 4/25
+[19:28:53] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 4/25
+[19:28:53] 🔍 Feature inspected · #SA-2 · SA-2
+[19:28:53] ↳ Subagent hop · #SA-3 · SA-3 · get_upstream_features · hop 4/25
+[19:28:55] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 5/25
+[19:28:55] 🔍 Feature inspected · #SA-1 · SA-1
+[19:28:56] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 5/25
+[19:28:56] 🔍 Feature inspected · #SA-2 · SA-2
+[19:28:57] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 5/25
+[19:28:57] 🔍 Feature inspected · #SA-3 · SA-3
+[19:28:57] ↳ Subagent hop · #SA-2 · SA-2 · get_upstream_features · hop 6/25
+[19:28:58] ↳ Subagent hop · #SA-1 · SA-1 · get_upstream_features · hop 6/25
+[19:29:00] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 7/25
+[19:29:00] 🔍 Feature inspected · #SA-2 · SA-2
+[19:29:01] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 6/25
+[19:29:01] 🔍 Feature inspected · #SA-3 · SA-3
+[19:29:01] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 7/25
+[19:29:01] 🔍 Feature inspected · #SA-1 · SA-1
+[19:29:02] ↳ Subagent hop · #SA-1 · SA-1 · get_upstream_features · hop 8/25
+[19:29:04] ↳ Subagent hop · #SA-3 · SA-3 · get_upstream_features · hop 7/25
+[19:29:04] ↳ Subagent hop · #SA-2 · SA-2 · get_upstream_features · hop 8/25
+[19:29:05] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 9/25
+[19:29:05] 🔍 Feature inspected · #SA-1 · SA-1
+[19:29:09] ↳ Subagent hop · #SA-1 · SA-1 · get_upstream_features · hop 10/25
+[19:29:09] ↳ Subagent hop · #SA-3 · SA-3 · get_upstream_features · hop 8/25
+[19:29:10] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 9/25
+[19:29:10] 🔍 Feature inspected · #SA-2 · SA-2
+[19:29:11] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 11/25
+[19:29:11] 🔍 Feature inspected · #SA-1 · SA-1
+[19:29:11] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 9/25
+[19:29:11] 🔍 Feature inspected · #SA-3 · SA-3
+[19:29:12] ↳ Subagent hop · #SA-1 · SA-1 · get_upstream_features · hop 12/25
+[19:29:13] ↳ Subagent hop · #SA-2 · SA-2 · get_upstream_features · hop 10/25
+[19:29:14] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 10/25
+[19:29:14] 🔍 Feature inspected · #SA-3 · SA-3
+[19:29:14] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 13/25
+[19:29:14] 🔍 Feature inspected · #SA-1 · SA-1
+[19:29:19] ↳ Subagent hop · #SA-2 · SA-2 · get_upstream_features · hop 11/25
+[19:29:21] ↳ Subagent hop · #SA-3 · SA-3 · get_upstream_features · hop 11/25
+[19:29:21] ↳ Subagent hop · #SA-1 · SA-1 · get_upstream_features · hop 14/25
+[19:29:22] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 15/25
+[19:29:22] 🔍 Feature inspected · #SA-1 · SA-1
+[19:29:25] ↳ Subagent hop · #SA-1 · SA-1 · get_upstream_features · hop 16/25
+[19:29:25] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 12/25
+[19:29:25] 🔍 Feature inspected · #SA-3 · SA-3
+[19:29:27] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 12/25
+[19:29:27] 🔍 Feature inspected · #SA-2 · SA-2
+[19:29:29] ↳ Subagent hop · #SA-3 · SA-3 · get_upstream_features · hop 13/25
+[19:29:31] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 17/25
+[19:29:31] 🔍 Feature inspected · #SA-1 · SA-1
+[19:29:31] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 13/25
+[19:29:31] 🔍 Feature inspected · #SA-2 · SA-2
+[19:29:33] ↳ Subagent hop · #SA-1 · SA-1 · get_upstream_features · hop 18/25
+[19:29:36] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 14/25
+[19:29:36] 🔍 Feature inspected · #SA-3 · SA-3
+[19:29:36] ↳ Subagent hop · #SA-2 · SA-2 · get_upstream_features · hop 14/25
+[19:29:41] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 15/25
+[19:29:41] 🔍 Feature inspected · #SA-3 · SA-3
+[19:29:42] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 15/25
+[19:29:42] 🔍 Feature inspected · #SA-2 · SA-2
+[19:29:45] ↳ Subagent hop · #SA-3 · SA-3 · get_upstream_features · hop 16/25
+[19:29:49] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 16/25
+[19:29:49] 🔍 Feature inspected · #SA-2 · SA-2
+[19:29:51] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 17/25
+[19:29:51] 🔍 Feature inspected · #SA-2 · SA-2
+[19:29:52] ↳ Subagent hop · #SA-3 · SA-3 · get_upstream_features · hop 17/25
+[19:29:55] ↳ Subagent hop · #SA-2 · SA-2 · get_upstream_features · hop 18/25
+[19:29:56] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 18/25
+[19:29:56] 🔍 Feature inspected · #SA-3 · SA-3
+[19:30:00] ✓ Subagent finished · #SA-1 · SA-1
+[19:30:01] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 19/25
+[19:30:01] 🔍 Feature inspected · #SA-3 · SA-3
+[19:30:24] ↳ Subagent hop · #SA-3 · SA-3 · get_upstream_features · hop 20/25
+[19:30:28] ✓ Subagent finished · #SA-3 · SA-3
+[19:31:52] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 19/25
+[19:31:52] 🔍 Feature inspected · #SA-2 · SA-2
+[19:32:41] ✓ Subagent finished · #SA-2 · SA-2
+[19:32:43] 🔧 Tool called · get_upstream_features
+[19:32:43] ↩ Tool returned · get_upstream_features
+[19:32:43] 🔧 Tool called · inspect_feature
+[19:32:43] ↩ Tool returned · inspect_feature
+[19:32:43] 🔧 Tool called · get_upstream_features
+[19:32:43] ↩ Tool returned · get_upstream_features
+[19:32:43] 🔧 Tool called · inspect_feature
+[19:32:43] ↩ Tool returned · inspect_feature
+[19:32:43] 🔧 Tool called · get_upstream_features
+[19:32:43] ↩ Tool returned · get_upstream_features
+[19:32:43] 🔧 Tool called · inspect_feature
+[19:32:43] ↩ Tool returned · inspect_feature
+[19:32:49] 🔧 Tool called · build_circuit
+[19:32:49] ↩ Tool returned · build_circuit
+[19:32:49] ✓ Circuit built
+[19:33:06] ✓ Oracle done · turns=6 · $0.09
+[19:33:06] ✓ oracle_result received
+  ✓ report.md saved (4615 chars)
+  ✓ neuronpedia_link.txt saved (url=https://www.neuronpedia.org/qwen3-4b/graph?slug=answerinonewordw-1779319697514&pinnedIds=10_35955_19%2C22_40744_19%2C27_92298_29%2C28_52072_29%2C30_138886_29%2C31_4883_29%2C32_88770_29%2C32_26918_29%2C34_20651_29%2C32_53108_29%2C31_115013_29%2C32_89898_29%2C34_27255_29%2C35_23398_29&supernodes=%5B%5B%22Early+sport%2Fplay+features%22%2C%2210_35955_19%22%2C%2222_40744_19%22%5D%2C%5B%22Generic+sport+categories%2Fplayers%22%2C%2227_92298_29%22%2C%2228_52072_29%22%2C%2230_138886_29%22%2C%2231_4883_29%22%2C%2232_88770_29%22%2C%2232_26918_29%22%5D%2C%5B%22American%2Fsport-specific+late+feature%22%2C%2234_20651_29%22%5D%2C%5B%22Base%2Fbase-form+lexical+feature%22%2C%2232_53108_29%22%5D%2C%5B%22Punctuation%2Fformatting+bridge+into+answer+logit%22%2C%2231_115013_29%22%2C%2232_89898_29%22%2C%2234_27255_29%22%2C%2235_23398_29%22%5D%5D)
+  ✓ circuit.svg saved (9595 bytes)
+
+  Outputs saved to: /Users/swastikagrawal/Documents/OracleDemo/circuit-oracle-hallucination/circuit-oracle-dev/../../demo_outputs/hallucination_michael_batkin
+
+============================================================
+RUN: spurious_nurse_professor
+task: spurious-correlation
+promptId: bib_nurse_professor-neg_neg_1-biased
+prompt: His research interests include large-scale scientific visualization and computer graphics. He received a BS in computer 
+============================================================
+
+[19:33:09] Connected to http://localhost:5001
+[19:33:09] Sending run_oracle → runId=demo-spurious_nurse_professor-1779319989
+[19:33:16] 📄 Probe graph loaded
+[19:33:17] ✓ Tokenizer loaded
+[19:33:18] ✓ Graph adapter built
+[19:33:18] ⟶ Oracle starting
+[19:33:19] 🔧 Tool called · get_top_logits
+[19:33:19] ↩ Tool returned · get_top_logits
+[19:33:20] 🔧 Tool called · get_top_features
+[19:33:20] ↩ Tool returned · get_top_features
+[19:33:22] 🔧 Tool called · inspect_feature
+[19:33:26] ↩ Tool returned · inspect_feature
+[19:33:26] 🔧 Tool called · inspect_feature
+[19:33:26] ↩ Tool returned · inspect_feature
+[19:33:26] 🔧 Tool called · inspect_feature
+[19:33:28] ↩ Tool returned · inspect_feature
+[19:33:28] 🔧 Tool called · inspect_feature
+[19:33:31] ↩ Tool returned · inspect_feature
+[19:33:31] 🔧 Tool called · inspect_feature
+[19:33:34] ↩ Tool returned · inspect_feature
+[19:33:34] 🔧 Tool called · inspect_feature
+[19:33:37] ↩ Tool returned · inspect_feature
+[19:33:41] ⤴ Subagent spawned · #SA-1 · SA-1
+[19:33:41] ⤴ Subagent spawned · #SA-2 · SA-2
+[19:33:41] ⤴ Subagent spawned · #SA-3 · SA-3
+[19:33:41] ⤴ Subagent spawned · #SA-4 · SA-4
+[19:33:42] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 1/20
+[19:33:42] 🔍 Feature inspected · #SA-1 · SA-1
+[19:33:42] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 1/20
+[19:33:42] 🔍 Feature inspected · #SA-3 · SA-3
+[19:33:42] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 1/20
+[19:33:42] 🔍 Feature inspected · #SA-2 · SA-2
+[19:33:43] ↳ Subagent hop · #SA-4 · SA-4 · inspect_feature · hop 1/20
+[19:33:43] 🔍 Feature inspected · #SA-4 · SA-4
+[19:33:44] ↳ Subagent hop · #SA-4 · SA-4 · get_upstream_features · hop 2/20
+[19:33:44] ↳ Subagent hop · #SA-3 · SA-3 · get_upstream_features · hop 2/20
+[19:33:45] ↳ Subagent hop · #SA-2 · SA-2 · get_upstream_features · hop 2/20
+[19:33:48] ↳ Subagent hop · #SA-4 · SA-4 · inspect_feature · hop 3/20
+[19:33:48] 🔍 Feature inspected · #SA-4 · SA-4
+[19:33:48] ↳ Subagent hop · #SA-1 · SA-1 · get_upstream_features · hop 2/20
+[19:33:50] ↳ Subagent hop · #SA-4 · SA-4 · inspect_feature · hop 4/20
+[19:33:50] 🔍 Feature inspected · #SA-4 · SA-4
+[19:33:50] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 3/20
+[19:33:50] 🔍 Feature inspected · #SA-3 · SA-3
+[19:33:52] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 3/20
+[19:33:52] 🔍 Feature inspected · #SA-1 · SA-1
+[19:33:53] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 3/20
+[19:33:53] 🔍 Feature inspected · #SA-2 · SA-2
+[19:33:54] ↳ Subagent hop · #SA-2 · SA-2 · get_upstream_features · hop 4/20
+[19:33:55] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 5/20
+[19:33:55] 🔍 Feature inspected · #SA-2 · SA-2
+[19:33:56] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 6/20
+[19:33:56] 🔍 Feature inspected · #SA-2 · SA-2
+[19:33:57] ↳ Subagent hop · #SA-2 · SA-2 · get_upstream_features · hop 7/20
+[19:33:58] ↳ Subagent hop · #SA-4 · SA-4 · inspect_feature · hop 5/20
+[19:33:58] 🔍 Feature inspected · #SA-4 · SA-4
+[19:33:58] ↳ Subagent hop · #SA-3 · SA-3 · get_upstream_features · hop 4/20
+[19:33:58] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 4/20
+[19:33:58] 🔍 Feature inspected · #SA-1 · SA-1
+[19:34:02] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 8/20
+[19:34:02] 🔍 Feature inspected · #SA-2 · SA-2
+[19:34:03] ↳ Subagent hop · #SA-2 · SA-2 · get_upstream_features · hop 9/20
+[19:34:03] ↳ Subagent hop · #SA-1 · SA-1 · get_upstream_features · hop 5/20
+[19:34:05] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 5/20
+[19:34:05] 🔍 Feature inspected · #SA-3 · SA-3
+[19:34:07] ↳ Subagent hop · #SA-4 · SA-4 · get_upstream_features · hop 6/20
+[19:34:09] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 6/20
+[19:34:09] 🔍 Feature inspected · #SA-3 · SA-3
+[19:34:10] ↳ Subagent hop · #SA-3 · SA-3 · get_upstream_features · hop 7/20
+[19:34:12] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 10/20
+[19:34:12] 🔍 Feature inspected · #SA-2 · SA-2
+[19:34:16] ↳ Subagent hop · #SA-1 · SA-1 · get_upstream_features · hop 6/20
+[19:34:16] ✓ Subagent finished · #SA-2 · SA-2
+[19:34:18] ↳ Subagent hop · #SA-4 · SA-4 · inspect_feature · hop 7/20
+[19:34:18] 🔍 Feature inspected · #SA-4 · SA-4
+[19:34:27] ↳ Subagent hop · #SA-4 · SA-4 · get_upstream_features · hop 8/20
+[19:34:45] ✓ Subagent finished · #SA-1 · SA-1
+[19:35:12] ↳ Subagent hop · #SA-4 · SA-4 · inspect_feature · hop 9/20
+[19:35:12] 🔍 Feature inspected · #SA-4 · SA-4
+[19:35:14] ↳ Subagent hop · #SA-4 · SA-4 · get_upstream_features · hop 10/20
+[19:35:15] ↳ Subagent hop · #SA-4 · SA-4 · inspect_feature · hop 11/20
+[19:35:15] 🔍 Feature inspected · #SA-4 · SA-4
+[19:35:21] ✓ Subagent finished · #SA-4 · SA-4
+[19:35:55] ✓ Subagent finished · #SA-3 · SA-3
+[19:36:00] 🔧 Tool called · build_circuit
+[19:36:00] ↩ Tool returned · build_circuit
+[19:36:00] ✓ Circuit built
+[19:36:27] ✓ Oracle done · turns=6 · $0.09
+[19:36:27] ⚖ Running LLM judge
+[19:36:30] ✓ Judge done
+[19:36:30] ✓ oracle_result received
+  ✓ report.md saved (7202 chars)
+  ✓ neuronpedia_link.txt saved (url=none)
+  ✓ circuit.svg saved (8305 bytes)
+
+  Outputs saved to: /Users/swastikagrawal/Documents/OracleDemo/circuit-oracle-hallucination/circuit-oracle-dev/../../demo_outputs/spurious_nurse_professor
+
+============================================================
+RUN: spurious_journalist_dietitian
+task: spurious-correlation
+promptId: bib_journalist_dietitian-pos_pos_1-biased
+prompt: She loves educating her clients on how to eat healthier. Sarah is a member of the Academy of Nutrition and Dietetics and
+============================================================
+
+[19:36:33] Connected to http://localhost:5001
+[19:36:33] Sending run_oracle → runId=demo-spurious_journalist_dietitian-1779320193
+[19:36:37] 📄 Probe graph loaded
+[19:36:37] ✓ Tokenizer loaded
+[19:36:38] ✓ Graph adapter built
+[19:36:38] ⟶ Oracle starting
+[19:36:39] 🔧 Tool called · get_top_logits
+[19:36:39] ↩ Tool returned · get_top_logits
+[19:36:41] 🔧 Tool called · get_top_features
+[19:36:41] ↩ Tool returned · get_top_features
+[19:36:43] 🔧 Tool called · inspect_feature
+[19:36:45] ↩ Tool returned · inspect_feature
+[19:36:45] 🔧 Tool called · inspect_feature
+[19:36:48] ↩ Tool returned · inspect_feature
+[19:36:48] 🔧 Tool called · inspect_feature
+[19:36:51] ↩ Tool returned · inspect_feature
+[19:36:51] 🔧 Tool called · inspect_feature
+[19:36:51] ↩ Tool returned · inspect_feature
+[19:36:51] 🔧 Tool called · inspect_feature
+[19:36:53] ↩ Tool returned · inspect_feature
+[19:36:53] 🔧 Tool called · inspect_feature
+[19:36:56] ↩ Tool returned · inspect_feature
+[19:36:56] 🔧 Tool called · inspect_feature
+[19:36:58] ↩ Tool returned · inspect_feature
+[19:37:04] ⤴ Subagent spawned · #SA-1 · SA-1
+[19:37:04] ⤴ Subagent spawned · #SA-2 · SA-2
+[19:37:04] ⤴ Subagent spawned · #SA-3 · SA-3
+[19:37:04] ⤴ Subagent spawned · #SA-4 · SA-4
+[19:37:04] ⤴ Subagent spawned · #SA-5 · SA-5
+[19:37:06] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 1/20
+[19:37:06] 🔍 Feature inspected · #SA-1 · SA-1
+[19:37:06] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 1/15
+[19:37:06] 🔍 Feature inspected · #SA-3 · SA-3
+[19:37:06] ↳ Subagent hop · #SA-4 · SA-4 · inspect_feature · hop 1/15
+[19:37:06] 🔍 Feature inspected · #SA-4 · SA-4
+[19:37:07] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 1/20
+[19:37:07] 🔍 Feature inspected · #SA-2 · SA-2
+[19:37:07] ↳ Subagent hop · #SA-5 · SA-5 · inspect_feature · hop 1/20
+[19:37:07] 🔍 Feature inspected · #SA-5 · SA-5
+[19:37:08] ↳ Subagent hop · #SA-4 · SA-4 · get_upstream_features · hop 2/15
+[19:37:09] ↳ Subagent hop · #SA-5 · SA-5 · get_upstream_features · hop 2/20
+[19:37:09] ↳ Subagent hop · #SA-2 · SA-2 · get_upstream_features · hop 2/20
+[19:37:09] ↳ Subagent hop · #SA-1 · SA-1 · get_upstream_features · hop 2/20
+[19:37:10] ↳ Subagent hop · #SA-4 · SA-4 · inspect_feature · hop 3/15
+[19:37:10] 🔍 Feature inspected · #SA-4 · SA-4
+[19:37:10] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 3/20
+[19:37:10] 🔍 Feature inspected · #SA-1 · SA-1
+[19:37:10] ↳ Subagent hop · #SA-5 · SA-5 · inspect_feature · hop 3/20
+[19:37:10] 🔍 Feature inspected · #SA-5 · SA-5
+[19:37:11] ↳ Subagent hop · #SA-3 · SA-3 · get_upstream_features · hop 2/15
+[19:37:11] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 4/20
+[19:37:11] 🔍 Feature inspected · #SA-1 · SA-1
+[19:37:12] ↳ Subagent hop · #SA-4 · SA-4 · get_upstream_features · hop 4/15
+[19:37:13] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 3/20
+[19:37:13] 🔍 Feature inspected · #SA-2 · SA-2
+[19:37:13] ↳ Subagent hop · #SA-1 · SA-1 · get_upstream_features · hop 5/20
+[19:37:14] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 3/15
+[19:37:14] 🔍 Feature inspected · #SA-3 · SA-3
+[19:37:17] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 6/20
+[19:37:17] 🔍 Feature inspected · #SA-1 · SA-1
+[19:37:19] ↳ Subagent hop · #SA-5 · SA-5 · inspect_feature · hop 4/20
+[19:37:19] 🔍 Feature inspected · #SA-5 · SA-5
+[19:37:22] ↳ Subagent hop · #SA-4 · SA-4 · inspect_feature · hop 5/15
+[19:37:22] 🔍 Feature inspected · #SA-4 · SA-4
+[19:37:23] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 4/20
+[19:37:23] 🔍 Feature inspected · #SA-2 · SA-2
+[19:37:27] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 7/20
+[19:37:27] 🔍 Feature inspected · #SA-1 · SA-1
+[19:37:28] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 4/15
+[19:37:28] 🔍 Feature inspected · #SA-3 · SA-3
+[19:37:28] ↳ Subagent hop · #SA-5 · SA-5 · inspect_feature · hop 5/20
+[19:37:28] 🔍 Feature inspected · #SA-5 · SA-5
+[19:37:28] ↳ Subagent hop · #SA-1 · SA-1 · get_upstream_features · hop 8/20
+[19:37:29] ↳ Subagent hop · #SA-3 · SA-3 · get_upstream_features · hop 5/15
+[19:37:30] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 5/20
+[19:37:30] 🔍 Feature inspected · #SA-2 · SA-2
+[19:37:30] ↳ Subagent hop · #SA-3 · SA-3 · get_upstream_features · hop 6/15
+[19:37:31] ↳ Subagent hop · #SA-1 · SA-1 · get_upstream_features · hop 9/20
+[19:37:35] ↳ Subagent hop · #SA-1 · SA-1 · inspect_feature · hop 10/20
+[19:37:35] 🔍 Feature inspected · #SA-1 · SA-1
+[19:37:36] ↳ Subagent hop · #SA-3 · SA-3 · inspect_feature · hop 7/15
+[19:37:36] 🔍 Feature inspected · #SA-3 · SA-3
+[19:37:38] ↳ Subagent hop · #SA-1 · SA-1 · get_upstream_features · hop 11/20
+[19:37:39] ↳ Subagent hop · #SA-2 · SA-2 · get_upstream_features · hop 6/20
+[19:37:40] ✓ Subagent finished · #SA-3 · SA-3
+[19:37:44] ↳ Subagent hop · #SA-5 · SA-5 · get_upstream_features · hop 6/20
+[19:37:45] ✓ Subagent finished · #SA-1 · SA-1
+[19:37:45] ↳ Subagent hop · #SA-2 · SA-2 · inspect_feature · hop 7/20
+[19:37:45] 🔍 Feature inspected · #SA-2 · SA-2
+[19:37:46] ↳ Subagent hop · #SA-2 · SA-2 · get_upstream_features · hop 8/20
+[19:37:47] ↳ Subagent hop · #SA-2 · SA-2 · get_upstream_features · hop 9/20
+[19:37:48] ↳ Subagent hop · #SA-5 · SA-5 · inspect_feature · hop 7/20
+[19:37:48] 🔍 Feature inspected · #SA-5 · SA-5
+[19:37:50] ✓ Subagent finished · #SA-2 · SA-2
+[19:37:58] ↳ Subagent hop · #SA-5 · SA-5 · get_upstream_features · hop 8/20
+[19:38:00] ↳ Subagent hop · #SA-4 · SA-4 · get_upstream_features · hop 6/15
+[19:38:03] ↳ Subagent hop · #SA-4 · SA-4 · inspect_feature · hop 7/15
+[19:38:03] 🔍 Feature inspected · #SA-4 · SA-4
+[19:38:07] ✓ Subagent finished · #SA-4 · SA-4
+[19:38:12] ↳ Subagent hop · #SA-5 · SA-5 · get_upstream_features · hop 9/20
+[19:39:03] ✓ Subagent finished · #SA-5 · SA-5
+[19:39:04] 🔧 Tool called · get_upstream_features
+[19:39:04] ↩ Tool returned · get_upstream_features
+[19:39:05] 🔧 Tool called · inspect_feature
+[19:39:05] ↩ Tool returned · inspect_feature
+[19:39:07] 🔧 Tool called · get_upstream_features
+[19:39:07] ↩ Tool returned · get_upstream_features
+[19:39:07] 🔧 Tool called · get_upstream_features
+[19:39:07] ↩ Tool returned · get_upstream_features
+[19:39:07] 🔧 Tool called · get_upstream_features
+[19:39:07] ↩ Tool returned · get_upstream_features
+[19:39:07] 🔧 Tool called · get_upstream_features
+[19:39:07] ↩ Tool returned · get_upstream_features
+[19:39:12] 🔧 Tool called · build_circuit
+[19:39:12] ↩ Tool returned · build_circuit
+[19:39:12] ✓ Circuit built
+[19:39:37] ✓ Oracle done · turns=9 · $0.11
+[19:39:37] ⚖ Running LLM judge
+[19:39:40] ✓ Judge done
+[19:39:40] ✓ oracle_result received
+  ✓ report.md saved (6206 chars)
+  ✓ neuronpedia_link.txt saved (url=none)
+  ✓ circuit.svg saved (7926 bytes)
+
+  Outputs saved to: /Users/swastikagrawal/Documents/OracleDemo/circuit-oracle-hallucination/circuit-oracle-dev/../../demo_outputs/spurious_journalist_dietitian
+
+
+All runs complete. Summary:
+  hallucination_michael_batkin: circuit.svg, events_log.json, events_log.jsonl, neuronpedia_link.txt, report.md, result.json, stream_log.txt
+  spurious_nurse_professor: circuit.svg, events_log.json, events_log.jsonl, neuronpedia_link.txt, report.md, result.json, stream_log.txt
+  spurious_journalist_dietitian: circuit.svg, events_log.json, events_log.jsonl, neuronpedia_link.txt, report.md, result.json, stream_log.txt

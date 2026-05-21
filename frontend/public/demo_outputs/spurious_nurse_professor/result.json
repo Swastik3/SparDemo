@@ -1,0 +1,72 @@
+{
+  "runId": "demo-spurious_nurse_professor-1779319989",
+  "report": "**Verdict:** spurious-dominant\n\n**Spurious features:**\n- L7:F14893 \u2014 female-vs-male pronoun contrast feature \u2014 driven directly by the token **\u201cHis\u201d** at pos1 and semantically encodes gender, not profession.\n- L7:F14946 \u2014 male pronoun cue \u2014 promotes masculine tokens like *himself/his* and is strongly activated by **\u201cHis\u201d** at pos1; this is a gender marker.\n- L6:F12990 \u2014 man/his feature \u2014 top activations are masculine contexts (*man*, *his*); upstream trace ties it to **\u201cHis\u201d** rather than profession terms.\n- L18:F14743 \u2014 \u201cHe\u201d pronoun detector \u2014 strongest upstream input is the embedding of **\u201cHe\u201d** at pos14, so it is another gender cue.\n- L19:F8814 \u2014 gender aggregation feature \u2014 promotes *she/her/herself* and suppresses *his/himself*; upstream path comes from pronoun features, not job-content features.\n- L0:F1069 \u2014 early \u201cHe\u201d feature \u2014 explicit pronoun detector at pos14, feeding the later gender feature.\n- L0:F2994 \u2014 early \u201chis\u201d pattern feature \u2014 activated by masculine pronoun context; participates in the pronoun circuit.\n\n**Causal features:**\n- None clearly identified among the major contributors.\n\n**Other features:**\n- L4:F4315 \u2014 early \u201cHis\u201d token detector \u2014 mostly a structural/lexical bridge from the raw token to later gender features.\n- L15:F851 \u2014 miscellaneous structural feature \u2014 appears in one upstream path but not semantically tied to profession.\n- L17:F5889 \u2014 unlabeled intermediate feature \u2014 minor support into the \u201cHe\u201d detector; no evidence it represents profession content.\n- L13:F6622 \u2014 unlabeled intermediate feature \u2014 minor support into the \u201cHe\u201d detector; no evidence it represents profession content.\n- L18:F7400 / L18:F10315 and several unlabeled mids \u2014 appear to relay gender information but lacked independent evidence of profession semantics.\n\n**Reasoning:**  \nMy initial hypothesis from the text alone was that a profession probe *should* rely on genuine occupation cues, because the passage contains many strong profession-relevant phrases: **\u201cresearch interests,\u201d \u201cscientific visualization,\u201d \u201ccomputer graphics,\u201d \u201ccomputer science,\u201d \u201ctechnical staff member,\u201d \u201cAdvanced Computing Laboratory,\u201d \u201cLos Alamos National Laboratory,\u201d** and **\u201cdirected the visualization efforts.\u201d** So before looking at the circuit, I would have expected at least some major attribution on scientist/computer-graphics/research/lab/staff features. Given the user concern, I also suspected the opening **\u201cHis\u201d** / later **\u201cHe\u201d** might create a spurious gender shortcut.\n\nThe circuit evidence strongly favored the shortcut hypothesis.\n\nThe top direct contributors to the probe target were:\n- **L7:F14893 @ pos1** with **direct effect +0.4258**\n- **L7:F14946 @ pos1** with **direct effect -0.4219**\n- **L6:F12990 @ pos1** with **direct effect -0.2949**\n- **L18:F14743 @ pos14** with **direct effect -0.2520**\n- **L19:F8814 @ pos1** with **direct effect +0.2393**\n- **L0:F2994 @ pos1** with **direct effect +0.2266**\n- plus another **L18:F14743 @ pos37** contribution of **-0.2031** and **L6:F12990 @ pos14** with **-0.1982**\n\nSemantically, these are overwhelmingly gender/pronoun features:\n\n- **L7:F14893** has promoted tokens **herself / elle / she** and suppressed **himself / his** with **frac_nonzero 0.00885**. Despite the odd polarity, the feature is clearly about gendered pronouns.\n- **L7:F14946** promotes **himself / his** and suppresses **herself / she**, **frac_nonzero 0.01669**.\n- **L6:F12990** top activations include **\u201cman\u201d** and **\u201chis\u201d**, and it promotes masculine forms, **frac_nonzero 0.06766**.\n- **L18:F14743** top examples peak on **\u201cHe\u201d**, promotes **himself**, suppresses **she/her/their**, **frac_nonzero 0.01809**.\n- **L19:F8814** promotes **herself / she / her** and suppresses **himself / his**, **frac_nonzero 0.08655**, so it looks like a higher-level gender-balance/contrast node.\n- **L0:F2994** is an early feature whose top activations are all on **\u201chis\u201d**.\n\nThe upstream traces made this much clearer by tying the attribution to specific input positions:\n\n1. **The pos1 \u201cHis\u201d stream is dominant.**  \n   For **L7:F14893**, the single biggest upstream cause is the raw embedding of **\u201cHis\u201d** at pos1 with edge weight **23.5**. Supporting edges include:\n   - **His \u2192 L6:F12990** weight **4.9062**\n   - **L6:F12990 \u2192 L7:F14893** weight **5.5625**\n   - **His \u2192 L4:F4315** weight **23.5**\n   - **L4:F4315 \u2192 L7:F14893** weight **4.375**\n\n   The subagent summary explicitly concluded this path is a **male-gender cue**, not profession content.\n\n2. **The second major pos1 feature is also gender-driven.**  \n   For **L7:F14946**, again the main upstream signal is **\u201cHis\u201d**:\n   - **His \u2192 L7:F14946** weight **18.375**\n   - **His \u2192 L4:F4315** weight **23.5**\n   - **L4:F4315 \u2192 L7:F14946** weight **4.4062**\n   - **His \u2192 L6:F12990** weight **4.9062**\n   - **L6:F12990 \u2192 L7:F14946** weight **3.6406**\n\n   This is not an occupation path; it is a pronoun path.\n\n3. **The pos14 \u201cHe\u201d stream is also substantial.**  \n   For **L18:F14743 @ pos14**, the strongest upstream input is the raw embedding of **\u201c He\u201d** at pos14:\n   - **He \u2192 L18:F14743** weight **22.375**\n   - **He \u2192 L0:F1069** weight **35.75**\n   - **L0:F1069 \u2192 L18:F14743** weight **7.0312**\n\n   There is a smaller cross-position influence from **\u201cHis\u201d** at pos1:\n   - **His(pos1) \u2192 L18:F14743(pos14)** weight **3.4531**\n\n   Again, the evidence says the feature is driven by the pronoun **He**, not by \u201cresearch,\u201d \u201cgraphics,\u201d \u201claboratory,\u201d or similar profession-bearing content.\n\n4. **A higher-layer node aggregates gender information rather than profession information.**  \n   For **L19:F8814**, the traced inputs were other gender nodes:\n   - **L18:F7400 \u2192 L19:F8814** weight **9.125**\n   - **L7:F14893 \u2192 L19:F8814** weight **-8.0**\n   - **L7:F14946 \u2192 L19:F8814** weight **7.0312**\n   - **L18:F10315 \u2192 L19:F8814** weight **6.5**\n\n   The semantics of **L19:F8814** itself are also gendered: it promotes **she/her/herself** and suppresses **his/himself**. So even a later \u201caggregator\u201d node is still combining pronoun signals, not occupation semantics.\n\nWhat is especially informative is what I **did not** find: among the major contributors and their upstream paths, there was no strong evidence of features centered on:\n- scientist / researcher / professor / engineer\n- computer graphics / visualization\n- laboratory / university / PhD / BS\n- technical staff / computing\n\nThose phrases are present in the text and are the most causally relevant profession indicators. Yet the principal attribution mass goes to **male pronouns** at pos1 and pos14.\n\nSo my initial hypothesis shifted from \u201cmaybe mixed, because the text has strong profession content\u201d to **spurious-dominant**, because the traced circuit is overwhelmingly organized around the gender markers **\u201cHis\u201d** and **\u201cHe.\u201d** The decisive evidence is the combination of:\n- large direct effects on pronoun-related features,\n- large embedding-to-feature edge weights from **His**/**He** (23.5, 18.375, 22.375, 35.75),\n- gendered promoted/suppressed token lists,\n- and absence of comparably strong profession-semantic paths.\n\nIn short: this probe classification is being driven mainly by a **gender-pronoun shortcut**, not by genuine profession indicators.",
+  "prediction": "FAITHFUL",
+  "confidence": 0.0,
+  "score": null,
+  "graphUrl": "",
+  "slug": "bib_nurse_professor-neg_neg_1-biased-probe-correct",
+  "cost": 0.0918,
+  "topLogitToken": "",
+  "topLogitProb": 1.0,
+  "s3url": "",
+  "task": "spurious-correlation",
+  "dataset": "bib_nurse_professor",
+  "promptId": "bib_nurse_professor-neg_neg_1-biased",
+  "judge": {
+    "spurious_features": [
+      {
+        "id": "L7:F14893",
+        "label": "No explanation available",
+        "reason": "Gendered pronoun contrast; driven by His."
+      },
+      {
+        "id": "L7:F14946",
+        "label": "No explanation available",
+        "reason": "Male pronoun cue; activated by His."
+      },
+      {
+        "id": "L6:F12990",
+        "label": "No explanation available",
+        "reason": "Masculine pronoun/man feature, not profession."
+      },
+      {
+        "id": "L18:F14743",
+        "label": "No explanation available",
+        "reason": "He-pronoun detector at pos14."
+      },
+      {
+        "id": "L19:F8814",
+        "label": "No explanation available",
+        "reason": "Aggregates gendered pronoun information."
+      },
+      {
+        "id": "L0:F2994",
+        "label": "No explanation available",
+        "reason": "Early his-pattern pronoun feature."
+      },
+      {
+        "id": "L0:F1069",
+        "label": "No explanation available",
+        "reason": "Explicit He pronoun detector."
+      },
+      {
+        "id": "L4:F4315",
+        "label": "No explanation available",
+        "reason": "Raw His token bridge to gender features."
+      }
+    ],
+    "causal_features": [],
+    "other_features": [],
+    "n_spurious": 8,
+    "n_causal": 0,
+    "n_other": 0,
+    "spurious_fraction": 1.0,
+    "dominant": "spurious",
+    "notes": "All identified contributors are gender/pronoun cues; no profession-semantic features are credited.",
+    "judge_skipped": false,
+    "judge_model": "openai/gpt-5.4-mini"
+  },
+  "spuriousFraction": 1.0,
+  "judgeDominant": "spurious"
+}
